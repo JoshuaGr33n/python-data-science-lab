@@ -1,8 +1,19 @@
+# Python virtual environments
 .venv/
 .venv-pycaret/
+
+# Python cache
 __pycache__/
 .ipynb_checkpoints/
+
+# Gradio
 .gradio/
 
 # Application and ML experiment logs
 *.log
+
+# Computer Vision videos
+computer-vision/files/videos/traffic/
+
+# Pretrained YOLO model weights
+computer-vision/*.pt
