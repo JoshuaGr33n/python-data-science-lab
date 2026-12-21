@@ -14,6 +14,7 @@ __pycache__/
 
 # Computer Vision videos
 computer-vision/files/videos/traffic/
+computer-vision/files/videos/intruder/
 
 # Pretrained YOLO model weights
 computer-vision/*.pt
