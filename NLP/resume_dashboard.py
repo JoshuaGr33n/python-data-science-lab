@@ -12,9 +12,6 @@ from sklearn.metrics.pairwise import cosine_similarity
 import streamlit as st
 
 
-
-
-### Step 2: Parsing Resumes from PDFs
 # Read and extracting resume content from PDF files.
 def extract_text_from_pdf(pdf_path):
     with pdfplumber.open(pdf_path) as pdf:
