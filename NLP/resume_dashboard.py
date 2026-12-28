@@ -9,6 +9,7 @@ Run from the NLP folder:
 """
 import re
 
+import altair as alt
 import pandas as pd
 import pdfplumber
 import spacy
@@ -141,7 +142,18 @@ if submit_button:
         table["Relevance_Score"] = table["Relevance_Score"].round(3)
         st.table(table)
 
-        st.bar_chart(ranked.set_index("Candidate")["Relevance_Score"])
+        # Altair keeps the bars in score order (st.bar_chart sorts candidates alphabetically)
+        chart = (
+            alt.Chart(ranked)
+            .mark_bar(color="steelblue")
+            .encode(
+                x=alt.X("Relevance_Score:Q", title="Relevance score (cosine similarity)"),
+                y=alt.Y("Candidate:N", sort="-x", title=None),
+                tooltip=["Candidate", alt.Tooltip("Relevance_Score:Q", format=".3f")],
+            )
+            .properties(title="Resume Relevance to the Job Description", height=40 * len(ranked) + 40)
+        )
+        st.altair_chart(chart, use_container_width=True)
 
         st.subheader("Candidate Details")
         for rank, row in ranked.iterrows():
